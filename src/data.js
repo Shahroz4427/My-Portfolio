@@ -1,66 +1,346 @@
-export const EMAIL = "shah.shahrozkhanshah@gmail.com";
-export const PHONES = ["+92 342 2987200", "+92 337 2093348"];
-export const GITHUB = "https://github.com/Shahroz4427?tab=repositories";
-export const LINKEDIN = "https://www.linkedin.com/in/shahroz-khan-66237927a/";
+// ✏️ Edit everything here.
+const shots = import.meta.glob('./assets/projects/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' })
+const img = (file) => shots[`./assets/projects/${file}`] || ''
 
-// Screenshots: any image placed in src/assets/projects/ is picked up by filename.
-const shots = import.meta.glob("./assets/projects/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" });
-const img = (file) => shots[`./assets/projects/${file}`];
+export const profile = {
+  name: 'Shahroz',
+  full: 'Shahroz Khan',
+  initials: 'SK',
+  email: 'shah.shahrozkhanshah@gmail.com',
+  phone: '+92 342 2987200',
+  phones: ['+92 342 2987200', '+92 337 2093348'],
+  city: 'Karachi, Pakistan',
+  github: 'https://github.com/Shahroz4427?tab=repositories',
+  linkedin: 'https://www.linkedin.com/in/shahroz-khan-66237927a/',
+  cv: '', // Optional: place your CV PDF in /public and set cv: '/shahroz-cv.pdf'
+  photo: '/photo.jpg',
+  roles: ['Fullstack Web Developer', 'Laravel & PHP Developer', 'React & Vue.js Developer', 'Flutter App Developer'],
+  stats: [
+    { n: 2, s: '+', l: 'Years Experience' },
+    { n: 12, s: '+', l: 'Projects Shipped' },
+    { n: 3, s: '', l: 'Certifications' },
+  ],
+  stack: ['Laravel', 'React.js', 'Vue.js', 'PHP', 'Flutter', 'MySQL'],
+}
 
-/*
- * Fill in desc / stack / demo / source for each project below.
- * Example:  desc: "Car rental platform with booking and admin dashboard.",
- *           stack: ["Laravel", "Vue.js", "MySQL"], demo: "https://...", source: "https://github.com/..."
- */
-export const PROJECTS = [
-  { id: "4ace_tech", title: "4 Ace Technologies",desc:"Company website for a custom software and app development firm.", file: "4AceTech.png" ,stack: ["Wordpress"],demo:"https://www.4acetech.com"},
-  { id: "all4kids",desc:"Shopping site for children's consignment sale events.", title: "All4Kids", file: "All4Kids.png" ,stack: ["Laravel","React Js","Inertia Js"],demo:"https://all4kids.com"},
-  { id: "exotic_car_admin",desc:"Cms and Crm platform for Exotic Cars and Exotic Services.", title: "Exotic Car Admin Panel", file: "ExoticCarAdminPanel.png",stack: ["Laravel"],demo:"https://admin.exoticcars.ae",source:"https://github.com/Shahroz4427/Exotic-Cars"},
-  { id: "exotic_cars",desc:"Luxury and supercar dealership website with online inventory in Dubai.", title: "Exotic Cars", file: "ExoticCars.png" ,stack: ["Laravel"],demo:"https://exoticcars.ae",source:"https://github.com/Shahroz4427/Exotic-Cars"},
-  { id: "exotic_service",desc:"Car servicing website with an appointment booking form.", title: "Exotic Service", file: "ExoticService.png",stack: ["Laravel"],demo:"https://services.exoticcars.ae",source:"https://github.com/Shahroz4427/Exotic-Services" },
-  { id: "lmg_motors",desc:"Inventory and sales website for a Dubai luxury car showroom.", title: "LMG Motors", file: "LmgMotors.png" ,stack: ["Laravel"],demo:"https://lmgmotors.ae"},
-  { id: "team_work_packages",desc:"Company website for a Karachi packaging and print house.", title: "TeamWork Packages", file: "TeamworkPackages.png",stack: ["Laravel"],demo:"https://www.teamworkpackages.com",source:"https://github.com/Shahroz4427/Teamwork-packages"},
-  { id: "my_web_programmer",desc:"Agency website showcasing software development services and case studies.", title: "My Web Programmer", file: "MyWebProgrammer.png",stack: ["Laravel","React Js","Inertia Js"],demo:"https://mywebprogrammer.com",source:"https://github.com/Shahroz4427/My-Web-Programmer"},
-  { id: "source", title: "Source",desc:"B2B trading platform for textiles, chemicals and polymers in Pakistan.", file: "Source.png" ,stack: ["Laravel"],demo:"https://source.com.pk",source:"https://github.com/Shahroz4427/Source"},
-  { id: "fushion_fertility", title: "Fushion Fertility",desc:"Clinic website for a North West England fertility treatment provider.", file: "FushionFertility.png" ,stack: ["Laravel","Vue Js","Inertia Js"],demo:"",source:"https://github.com/Shahroz4427/Fushion-Fertility"},
-  { id: "conflix",desc:"Legal case and client management platform supporting multiple companies.", title: "Conflix", file: "Conflix.png" ,stack: ["Laravel"],demo:"https://conflix.mwptesting.info",source:"https://github.com/Shahroz4427/Conflix"},
-  { id: "spotto_car_rental",desc:"Car rental booking website for Spotto Car Rentals in Australia.", title: "Spotto Car Rental", file: "SpottoCarRental.png",stack: ["Core Php"],demo:"https://securebooking.spottocarrentals.com.au",source:"https://github.com/Shahroz4427/Rental-Car-Management"},
+// Screenshots are loaded from src/assets/projects/ by filename.
+export const projects = [
+  {
+    slug: '4ace-tech',
+    cat: 'PHP & WP',
+    label: 'Project',
+    t: '4 Ace Technologies',
+    tag: 'WordPress · Company Website',
+    c1: '#2dd4bf',
+    c2: '#6366f1',
+    url: 'https://www.4acetech.com',
+    source: '',
+    image: img('4AceTech.png'),
+    d: 'Company website for a custom software and app development firm.',
+    points: [
+      'Company website for a custom software and app development firm',
+      'Built and customized on WordPress for clear service presentation',
+      'Responsive experience across desktop and mobile devices',
+    ],
+    stack: ['WordPress'],
+  },
+  {
+    slug: 'all4kids',
+    cat: 'React / Vue',
+    label: 'Case study',
+    t: 'All4Kids',
+    tag: 'Laravel · React.js · Inertia.js',
+    c1: '#f472b6',
+    c2: '#8b5cf6',
+    url: 'https://all4kids.com',
+    source: '',
+    image: img('All4Kids.png'),
+    d: "Shopping site for children's consignment sale events.",
+    points: [
+      "Shopping site designed for children's consignment sale events",
+      'Full-stack architecture powered by Laravel, React.js, and Inertia.js',
+      'Smooth, responsive browsing experience across event listings',
+    ],
+    stack: ['Laravel', 'React.js', 'Inertia.js'],
+  },
+  {
+    slug: 'exotic-car-admin-panel',
+    cat: 'Laravel',
+    label: 'Case study',
+    t: 'Exotic Car Admin Panel',
+    tag: 'Laravel · CMS · CRM',
+    c1: '#38bdf8',
+    c2: '#22d3ee',
+    url: 'https://admin.exoticcars.ae',
+    source: 'https://github.com/Shahroz4427/Exotic-Cars',
+    image: img('ExoticCarAdminPanel.png'),
+    d: 'CMS and CRM platform for Exotic Cars and Exotic Services.',
+    points: [
+      'Unified CMS and CRM platform for Exotic Cars and Exotic Services',
+      'Built with Laravel to manage listings, inquiries, and service records',
+      'Streamlined backend administration for dealership and service teams',
+    ],
+    stack: ['Laravel'],
+  },
+  {
+    slug: 'exotic-cars',
+    cat: 'Laravel',
+    label: 'Case study',
+    t: 'Exotic Cars',
+    tag: 'Laravel · Dealership · Inventory',
+    c1: '#fb923c',
+    c2: '#e11d48',
+    url: 'https://exoticcars.ae',
+    source: 'https://github.com/Shahroz4427/Exotic-Cars',
+    image: img('ExoticCars.png'),
+    d: 'Luxury and supercar dealership website with online inventory in Dubai.',
+    points: [
+      'Luxury and supercar dealership website in Dubai',
+      'Online vehicle inventory showcase powered by Laravel',
+      'Responsive browsing experience tailored for luxury automotive buyers',
+    ],
+    stack: ['Laravel'],
+  },
+  {
+    slug: 'exotic-service',
+    cat: 'Laravel',
+    label: 'Project',
+    t: 'Exotic Service',
+    tag: 'Laravel · Appointment Booking',
+    c1: '#a3e635',
+    c2: '#0ea5e9',
+    url: 'https://services.exoticcars.ae',
+    source: 'https://github.com/Shahroz4427/Exotic-Services',
+    image: img('ExoticService.png'),
+    d: 'Car servicing website with an appointment booking form.',
+    points: [
+      'Car servicing platform for Exotic Cars Dubai',
+      'Integrated appointment booking form for service scheduling',
+      'Laravel backend supporting service inquiries and operations',
+    ],
+    stack: ['Laravel'],
+  },
+  {
+    slug: 'lmg-motors',
+    cat: 'Laravel',
+    label: 'Project',
+    t: 'LMG Motors',
+    tag: 'Laravel · Showroom · Inventory',
+    c1: '#6366f1',
+    c2: '#ec4899',
+    url: 'https://lmgmotors.ae',
+    source: '',
+    image: img('LmgMotors.png'),
+    d: 'Inventory and sales website for a Dubai luxury car showroom.',
+    points: [
+      'Inventory and sales website for a Dubai luxury car showroom',
+      'Structured vehicle listing management built with Laravel',
+      'Clean, mobile-friendly showroom browsing experience',
+    ],
+    stack: ['Laravel'],
+  },
+  {
+    slug: 'teamwork-packages',
+    cat: 'Laravel',
+    label: 'Project',
+    t: 'TeamWork Packages',
+    tag: 'Laravel · Corporate Website',
+    c1: '#14b8a6',
+    c2: '#3b82f6',
+    url: 'https://www.teamworkpackages.com',
+    source: 'https://github.com/Shahroz4427/Teamwork-packages',
+    image: img('TeamworkPackages.png'),
+    d: 'Company website for a Karachi packaging and print house.',
+    points: [
+      'Company website for a Karachi packaging and print house',
+      'Built with Laravel to showcase packaging products and print services',
+      'Responsive corporate design optimized for clarity and speed',
+    ],
+    stack: ['Laravel'],
+  },
+  {
+    slug: 'my-web-programmer',
+    cat: 'React / Vue',
+    label: 'Case study',
+    t: 'My Web Programmer',
+    tag: 'Laravel · React.js · Inertia.js',
+    c1: '#8b5cf6',
+    c2: '#06b6d4',
+    url: 'https://mywebprogrammer.com',
+    source: 'https://github.com/Shahroz4427/My-Web-Programmer',
+    image: img('MyWebProgrammer.png'),
+    d: 'Agency website showcasing software development services and case studies.',
+    points: [
+      'Agency website highlighting software development services and case studies',
+      'Full-stack SPA architecture with Laravel, React.js, and Inertia.js',
+      'Modern responsive layouts built for client engagement',
+    ],
+    stack: ['Laravel', 'React.js', 'Inertia.js'],
+  },
+  {
+    slug: 'source',
+    cat: 'Laravel',
+    label: 'Case study',
+    t: 'Source',
+    tag: 'Laravel · B2B Trading Platform',
+    c1: '#f59e0b',
+    c2: '#ef4444',
+    url: 'https://source.com.pk',
+    source: 'https://github.com/Shahroz4427/Source',
+    image: img('Source.png'),
+    d: 'B2B trading platform for textiles, chemicals and polymers in Pakistan.',
+    points: [
+      'B2B trading platform for textiles, chemicals, and polymers in Pakistan',
+      'Robust Laravel backend supporting industry trading workflows',
+      'Structured product discovery for B2B buyers and suppliers',
+    ],
+    stack: ['Laravel'],
+  },
+  {
+    slug: 'fushion-fertility',
+    cat: 'React / Vue',
+    label: 'Project',
+    t: 'Fushion Fertility',
+    tag: 'Laravel · Vue.js · Inertia.js',
+    c1: '#ec4899',
+    c2: '#6366f1',
+    url: '',
+    source: 'https://github.com/Shahroz4427/Fushion-Fertility',
+    image: img('FushionFertility.png'),
+    d: 'Clinic website for a North West England fertility treatment provider.',
+    points: [
+      'Clinic website for a North West England fertility treatment provider',
+      'Built using Laravel, Vue.js, and Inertia.js',
+      'Clear, user-friendly layout for treatments and clinic information',
+    ],
+    stack: ['Laravel', 'Vue.js', 'Inertia.js'],
+  },
+  {
+    slug: 'conflix',
+    cat: 'Laravel',
+    label: 'Case study',
+    t: 'Conflix',
+    tag: 'Laravel · Legal Management',
+    c1: '#0ea5e9',
+    c2: '#6366f1',
+    url: 'https://conflix.mwptesting.info',
+    source: 'https://github.com/Shahroz4427/Conflix',
+    image: img('Conflix.png'),
+    d: 'Legal case and client management platform supporting multiple companies.',
+    points: [
+      'Legal case and client management platform supporting multiple companies',
+      'Multi-company workflows engineered on Laravel',
+      'Centralized tracking for legal cases and client records',
+    ],
+    stack: ['Laravel'],
+  },
+  {
+    slug: 'spotto-car-rental',
+    cat: 'PHP & WP',
+    label: 'Project',
+    t: 'Spotto Car Rental',
+    tag: 'Core PHP · Online Booking',
+    c1: '#22c55e',
+    c2: '#0ea5e9',
+    url: 'https://securebooking.spottocarrentals.com.au',
+    source: 'https://github.com/Shahroz4427/Rental-Car-Management',
+    image: img('SpottoCarRental.png'),
+    d: 'Car rental booking website for Spotto Car Rentals in Australia.',
+    points: [
+      'Car rental booking website for Spotto Car Rentals in Australia',
+      'Custom booking and rental management built with Core PHP',
+      'Streamlined online reservation experience for customers',
+    ],
+    stack: ['Core PHP'],
+  },
+]
 
-].map((p) => ({
-  desc: "Short description of what this project does.",
-  stack: [], // e.g. ["Laravel", "Vue.js", "MySQL"]
-  demo: "",  // live URL
-  source: "", // GitHub URL
-  ...p,
-  image: img(p.file),
-}));
+export const services = [
+  'Full-Stack Web Apps',
+  'Laravel & PHP Systems',
+  'React & Vue Frontends',
+  'Flutter Mobile Apps',
+  'CMS & CRM Platforms',
+  'Booking & E-Commerce',
+  'WordPress Websites',
+  'Performance & Debugging',
+]
 
-export const SKILLS = [
-  ["Frontend", ["React.js", "Vue.js", "Inertia.js"]],
-  ["Backend", ["Laravel", "PHP", "MySQL"]],
-  ["Cross-platform", ["Flutter"]],
-  ["Version control", ["GitHub", "Bitbucket"]],
-];
+export const alsoComfortable =
+  'Problem-solving, attention to detail, performance optimization, debugging, responsive UI design, QA & deployment collaboration, client feedback iterations, and rapidly learning new technologies.'
 
-export const JOBS = [
-  { t: "PHP Developer", c: "4 Ace Technologies", d: "2025", b: [
-    "Successfully delivered projects on schedule, consistently prioritizing high-quality output.",
-    "Integrated client feedback to iteratively enhance the user experience.",
-    "Collaborated closely with QA and deployment teams, as well as senior developers, to ensure smooth releases.",
-    "Built and maintained backend features using PHP and MySQL to support evolving business requirements."] },
-  { t: "Junior Fullstack Developer", c: "Xyberix Solutions (LLC)", d: "2023 – 2024", b: [
-    "Optimized website performance and user experience through meticulous debugging.",
-    "Diagnosed code issues, troubleshot technical challenges, and implemented robust solutions.",
-    "Gained valuable technical expertise in web development.",
-    "Assisted in creating responsive and user-friendly website designs."] },
-];
+export const experience = [
+  {
+    r: 'PHP Developer',
+    co: '4 Ace Technologies',
+    y: '2025',
+    tags: ['PHP', 'MySQL', 'Backend', 'Releases'],
+    b: [
+      'Successfully delivered projects on schedule, consistently prioritizing high-quality output.',
+      'Integrated client feedback to iteratively enhance the user experience.',
+      'Collaborated closely with QA and deployment teams, as well as senior developers, to ensure smooth releases.',
+      'Built and maintained backend features using PHP and MySQL to support evolving business requirements.',
+    ],
+  },
+  {
+    r: 'Junior Fullstack Developer',
+    co: 'Xyberix Solutions (LLC)',
+    y: '2023 — 2024',
+    tags: ['Full-Stack', 'Debugging', 'Responsive UI'],
+    b: [
+      'Optimized website performance and user experience through meticulous debugging.',
+      'Diagnosed code issues, troubleshot technical challenges, and implemented robust solutions.',
+      'Gained valuable technical expertise in web development.',
+      'Assisted in creating responsive and user-friendly website designs.',
+    ],
+  },
+]
 
-export const EDU = [
-  ["Advance Diploma in Software Engineering (ADSE)", "Aptech · 2017 – 2021"],
-  ["Intermediate (Pre-Engineering)", "Govt. PECHS Education Foundation Science College, Karachi · 2013 – 2016"],
-];
-export const CERTS = [
-  ["Front-End Web Development", "Aptech · 2023", "Advanced training in front-end development with React.js"],
-  ["Application Development", "Aptech · 2023", "Specialized in cross-platform app development with Flutter"],
-  ["Backend Development", "Omni Academy · 2022", "Focused on advanced web development with Laravel"],
-];
+export const education = [
+  {
+    t: 'Advance Diploma in Software Engineering (ADSE)',
+    s: 'Aptech',
+    y: '2017 — 2021',
+  },
+  {
+    t: 'Intermediate (Pre-Engineering)',
+    s: 'Govt. PECHS Education Foundation Science College, Karachi',
+    y: '2013 — 2016',
+  },
+]
+
+export const certifications = [
+  {
+    t: 'Front-End Web Development',
+    s: 'Aptech — Advanced training in front-end development with React.js',
+    y: '2023',
+  },
+  {
+    t: 'Application Development',
+    s: 'Aptech — Specialized in cross-platform app development with Flutter',
+    y: '2023',
+  },
+  {
+    t: 'Backend Development',
+    s: 'Omni Academy — Focused on advanced web development with Laravel',
+    y: '2022',
+  },
+]
+
+export const stack = {
+  Frontend: ['React.js', 'Vue.js', 'Inertia.js'],
+  Backend: ['Laravel', 'PHP', 'Core PHP', 'MySQL'],
+  'Cross-Platform': ['Flutter'],
+  'CMS & Platforms': ['WordPress', 'Custom CMS', 'CRM Systems'],
+  'Version Control': ['GitHub', 'Bitbucket'],
+  'Core Strengths': ['Problem-Solving', 'Debugging', 'Performance Optimization', 'Attention to Detail'],
+}
+
+export const steps = [
+  ['Understand', 'Goals, users and business requirements.'],
+  ['Design', 'Responsive layouts and user-focused flows.'],
+  ['Build', 'Laravel, React, Vue, PHP or Flutter builds.'],
+  ['Integrate', 'Databases, APIs, CMS and booking systems.'],
+  ['Optimize', 'Debugging, speed and performance tuning.'],
+  ['Deliver', 'QA collaboration, releases and iterations.'],
+]
