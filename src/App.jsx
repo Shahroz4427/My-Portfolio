@@ -4,7 +4,7 @@ import Lenis from 'lenis'
 import { SiLaravel, SiReact, SiVuedotjs, SiPhp, SiFlutter, SiMysql } from 'react-icons/si'
 import { ArrowUpRight, ArrowRight, Download, Mail, Phone, MapPin, ArrowUp, Globe, ShoppingCart, Layers, Server, Smartphone, Database, Wrench, Send, Code2, Calendar, Menu, X, Volume2, VolumeX, Github, Linkedin } from 'lucide-react'
 import { isSoundOn, setSoundOn, unlock } from './sound'
-import { profile, projects, experience, education, certifications, stack, steps, services, alsoComfortable } from './data'
+import { profile, projects, laptopProjects, selectedProjects, experience, education, certifications, stack, steps, services, alsoComfortable } from './data'
 
 const BlackHole = lazy(() => import('./BlackHole')) // three.js is loaded only when needed
 const WEBGL = (() => { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))) } catch { return false } })()
@@ -109,7 +109,7 @@ function Hero() {
 }
 
 function Laptop() {
-  const ref = useRef(), [idx, setIdx] = useState(0), n = projects.length, mob = useMedia('(max-width: 860px)')
+  const ref = useRef(), [idx, setIdx] = useState(0), n = laptopProjects.length, mob = useMedia('(max-width: 860px)')
   const { scrollYProgress: sp } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   // GIF choreography: closed & diagonal (right) -> swings left & levels (title fades, slides right) -> lid opens -> projects flip -> scrolls on, never closes
   const tilt = useTransform(sp, [0, 0.2, 0.365], [-52, -26, -9]) // negative = camera looks DOWN on the laptop
@@ -121,7 +121,7 @@ function Laptop() {
   const capO = useTransform(sp, [0.347, 0.42], [0, 1])
   const headO = useTransform(sp, [0, 0.037, 0.119], mob ? [1, 1, 0] : [0, 1, 0]), headX = useTransform(sp, [0, 0.119], mob ? ['0vw', '0vw'] : ['0vw', '9vw']) // left -> right
   useMotionValueEvent(sp, 'change', (v) => setIdx(Math.min(n - 1, Math.max(0, Math.floor(((v - 0.42) / 0.58) * n)))))
-  const p = projects[idx]
+  const p = laptopProjects[idx]
   return (
     <section id="showcase" className="laptopSec" ref={ref}>
       <div className="sticky">
@@ -143,7 +143,7 @@ function Laptop() {
           <AnimatePresence mode="wait"><motion.div key={idx} initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -12, filter: 'blur(6px)' }} transition={{ duration: 0.35 }}>
             <h3>{p.t}</h3><small className="tagsU">{p.tag}</small><p className="muted">{p.d}</p><a href={`#/work/${p.slug}`} className="link">View project <ArrowUpRight size={14} /></a></motion.div></AnimatePresence>
         </motion.div>
-        <motion.div className="pdots" style={{ opacity: capO }}>{projects.map((_, k) => <i key={k} className={k === idx ? 'on' : ''} />)}</motion.div>
+        <motion.div className="pdots" style={{ opacity: capO }}>{laptopProjects.map((_, k) => <i key={k} className={k === idx ? 'on' : ''} />)}</motion.div>
       </div>
     </section>
   )
@@ -197,9 +197,9 @@ function Work() {
   return (
     <section id="work" className="wrap sec">
       <Head eyebrow="Selected Work" title="Selected Production Work" sub="Websites, business platforms, and full-stack apps — built with Laravel, React, Vue, PHP, and WordPress." />
-      <Reveal><ProjCard p={projects[0]} featured /></Reveal>
-      <div className="workGrid">{projects.slice(1).map((p, k) => <Reveal key={p.slug} delay={(k % 2) * 0.08}><ProjCard p={p} /></Reveal>)}</div>
-      <Reveal className="center"><a href="#/work" className="btn ghost" style={{ marginTop: 30 }}>View all case studies <ArrowUpRight size={15} /></a></Reveal>
+      <Reveal><ProjCard p={selectedProjects[0]} featured /></Reveal>
+      <div className="workGrid">{selectedProjects.slice(1).map((p, k) => <Reveal key={p.slug} delay={(k % 2) * 0.08}><ProjCard p={p} /></Reveal>)}</div>
+      <Reveal className="center"><a href="#/work" className="btn ghost" style={{ marginTop: 30 }}>View all {projects.length} case studies <ArrowUpRight size={15} /></a></Reveal>
     </section>
   )
 }
@@ -225,7 +225,7 @@ function Deck() {
   return (
     <>
       <section id="portfolio" className="wrap sec deckHead">
-        <Head eyebrow="My Portfolio" title="Featured Works" sub="Explore my work across different categories, from Laravel platforms and React/Vue apps to PHP & WordPress sites." />
+        <Head eyebrow="Full Archive" title="All Projects" sub="Explore all 20 projects by category — switch between the interactive 3D stack and full index view." />
         <Reveal className="ctrl">
           <div className="seg">{[['3d', 'Overview 3D'], ['index', 'Index']].map(([k, l]) => <button key={k} className={mode === k ? 'on' : ''} onClick={() => setMode(k)}>{l}</button>)}</div>
           <div className="seg cats">{['All', 'Laravel', 'React / Vue', 'PHP & WP'].map((k) => <button key={k} className={cat === k ? 'on' : ''} onClick={() => { setCat(k); setCur(0) }}>{k}</button>)}</div>
