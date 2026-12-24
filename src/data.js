@@ -419,7 +419,10 @@ export const laptopProjects = projects.filter((p) =>
     'fushion-fertility',
   ].includes(p.slug)
 )
-export const selectedProjects = projects.filter((p) => ['all4kids', 'exotic-cars', 'my-web-programmer', 'source', 'conflix'].includes(p.slug))
+export const selectedProjects = projects.filter((p) =>
+  ['all4kids', 'exotic-cars', 'exotic-service', 'teamwork-packages', 'my-web-programmer', 'source', '4ace-tech'].includes(p.slug)
+)
+export const newProjects = projects.slice(12)
 
 export const services = [
   'Full-Stack Web Apps',

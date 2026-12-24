@@ -4,7 +4,7 @@ import Lenis from 'lenis'
 import { SiLaravel, SiReact, SiVuedotjs, SiPhp, SiFlutter, SiMysql } from 'react-icons/si'
 import { ArrowUpRight, ArrowRight, Download, Mail, Phone, MapPin, ArrowUp, Globe, ShoppingCart, Layers, Server, Smartphone, Database, Wrench, Send, Code2, Calendar, Menu, X, Volume2, VolumeX, Github, Linkedin } from 'lucide-react'
 import { isSoundOn, setSoundOn, unlock } from './sound'
-import { profile, projects, laptopProjects, selectedProjects, experience, education, certifications, stack, steps, services, alsoComfortable } from './data'
+import { profile, projects, laptopProjects, selectedProjects, newProjects, experience, education, certifications, stack, steps, services, alsoComfortable } from './data'
 
 const BlackHole = lazy(() => import('./BlackHole')) // three.js is loaded only when needed
 const WEBGL = (() => { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))) } catch { return false } })()
@@ -216,18 +216,19 @@ function DeckCard({ p, i, sp, last, mob }) {
 
 function Deck() {
   const [cat, setCat] = useState('All'), [mode, setMode] = useState('3d'), [cur, setCur] = useState(0), mob = useMedia('(max-width: 860px)')
-  const list = cat === 'All' ? projects : projects.filter((p) => p.cat === cat)
+  const base = mode === '3d' ? newProjects : projects
+  const list = cat === 'All' ? base : base.filter((p) => p.cat === cat)
   const last = Math.max(0, list.length - 1), ref = useRef()
   const { scrollYProgress: sp } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   useMotionValueEvent(sp, 'change', (v) => setCur(Math.round(Math.min(1, Math.max(0, v)) * last)))
   const barH = useTransform(sp, (v) => `${Math.min(1, Math.max(0, v)) * 100}%`)
-  const ci = Math.min(cur, last), c = list[ci] || projects[0]
+  const ci = Math.min(cur, last), c = list[ci] || base[0]
   return (
     <>
       <section id="portfolio" className="wrap sec deckHead">
         <Head eyebrow="Full Archive" title="All Projects" sub="Explore all 20 projects by category — switch between the interactive 3D stack and full index view." />
         <Reveal className="ctrl">
-          <div className="seg">{[['3d', 'Overview 3D'], ['index', 'Index']].map(([k, l]) => <button key={k} className={mode === k ? 'on' : ''} onClick={() => setMode(k)}>{l}</button>)}</div>
+          <div className="seg">{[['3d', 'Overview 3D'], ['index', 'Index']].map(([k, l]) => <button key={k} className={mode === k ? 'on' : ''} onClick={() => { setMode(k); setCur(0) }}>{l}</button>)}</div>
           <div className="seg cats">{['All', 'Laravel', 'React / Vue', 'PHP & WP'].map((k) => <button key={k} className={cat === k ? 'on' : ''} onClick={() => { setCat(k); setCur(0) }}>{k}</button>)}</div>
         </Reveal>
         {mode === 'index' && <div className="workGrid">{list.map((p) => <ProjCard key={p.slug} p={p} />)}</div>}
